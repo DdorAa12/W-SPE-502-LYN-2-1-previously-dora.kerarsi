@@ -1,9 +1,11 @@
 import axios from "axios";
 import headers from "./headers";
+const clientId = process.env.VUE_APP_CLIENT_ID;
 
 const axiosClient = axios.create({
     baseURL: `https://api.betaseries.com`,
-    headers
+    headers: { 'X-BetaSeries-Key': clientId }
+
 })
 
 /*
