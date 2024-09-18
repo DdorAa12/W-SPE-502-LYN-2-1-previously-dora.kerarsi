@@ -1,23 +1,12 @@
 <template>
-  <NavBar/>
+  <NavBar />
 
   <router-view/>
 
-  <FooterBar/>
+  <FooterBar />
 </template>
 
-<script>
+<script setup>
 import NavBar from '@/components/browse/navbar.vue'
 import FooterBar from '@/components/browse/footer.vue'
-
-export default {
-  name: 'BrowseLayout',
-  components: {
-    NavBar,
-    FooterBar
-  }
-}
 </script>
-
-<style>
-</style>

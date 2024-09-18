@@ -1,10 +1,10 @@
 import BrowseLayout from './Layout.vue'
 
-import Accueil from './Accueil.vue'
-import Mylist from './My-list.vue'
+import Home from './content/home.vue'
+import MyList from './content/my_list.vue'
 
 export {
     BrowseLayout,
-    Accueil,
-    Mylist
+    Home,
+    MyList
 }

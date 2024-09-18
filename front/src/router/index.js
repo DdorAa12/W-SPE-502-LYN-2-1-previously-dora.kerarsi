@@ -1,30 +1,39 @@
-import { createRouter, createWebHashHistory } from 'vue-router'
-import HomeProfileList from '../views/ProfileList.vue'
+import { createRouter, createWebHistory } from 'vue-router';
+import HomeProfileList from '../views/ProfileList.vue';
+import * as browse from '@/views/browse';
 
-import * as browse from '@/views/browse'
-
-const routes = [
-    {
-        path: '/',
-        name: 'home',
-        component: HomeProfileList
-    },
-    {
-        path: '/browse',
-        name: 'browse',
-        component: browse.BrowseLayout,
-        children: [
-            { path: 'accueil', name: 'accueil', component: browse.Accueil },
-            { path: 'my-list', name: 'my-list', component: browse.Mylist },
-
-            { path: '/:pathMatch(.*)*', redirect: '/browse/accueil' }
-        ]
-    }
-]
+function isAuthenticated() {
+    return !!localStorage.getItem('userToken');
+}
 
 const router = createRouter({
-    history: createWebHashHistory(),
-    routes
-})
+    history: createWebHistory(),
+    routes: [
+        {
+            path: '/',
+            name: 'home',
+            component: HomeProfileList
+        },
+        {
+            path: '/dashboard',
+            name: 'dashboard',
+            component: browse.BrowseLayout,
+            children: [
+                { path: 'home', name: 'br_home', component: browse.Home },
+                { path: 'my_list', name: 'br_my_list', component: browse.MyList },
 
-export default router
+                { path: '/:pathMatch(.*)*', redirect: '/dashboard/home' }
+            ]
+        }
+    ]
+});
+
+router.beforeEach((to, from, next) => {
+    if (isAuthenticated() && to.name === 'home') {
+        next({ name: 'dashboard' });
+    } else {
+        next();
+    }
+});
+
+export default router;
