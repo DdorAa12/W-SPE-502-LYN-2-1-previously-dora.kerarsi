@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router';
-import HomeProfileList from '../views/ProfileList.vue';
+import Login from '../views/auth/login.vue';
 import * as browse from '@/views/browse';
 
 function isAuthenticated() {
@@ -12,11 +12,6 @@ const router = createRouter({
         {
             path: '/',
             name: 'home',
-            component: HomeProfileList
-        },
-        {
-            path: '/dashboard',
-            name: 'dashboard',
             component: browse.BrowseLayout,
             children: [
                 { path: 'home', name: 'br_home', component: browse.Home },
@@ -24,13 +19,20 @@ const router = createRouter({
 
                 { path: '/:pathMatch(.*)*', redirect: '/dashboard/home' }
             ]
+        },
+        {
+            path: '/login',
+            name: 'login',
+            component: Login
         }
     ]
 });
 
 router.beforeEach((to, from, next) => {
-    if (isAuthenticated() && to.name === 'home') {
-        next({ name: 'dashboard' });
+    if (!isAuthenticated() && to.name === 'home') next({ name: 'login' })
+
+    if (isAuthenticated() && to.name === 'login') {
+        next({ name: 'home' });
     } else {
         next();
     }
