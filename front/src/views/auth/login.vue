@@ -3,16 +3,12 @@
         <h2 class="text-5xl">Qui est-ce ?</h2>
 
         <div class="flex gap-8 mt-12">
-            <div
-                v-for='(elem, key) in Profiles'
-                :key="key"
-                @click="GoToBrowse(elem.id)"
-                class="text-center text-lg cursor-pointer group"
-            >
+            <div @click="LoginMachin()">CONNECT</div>
+            <div v-for='(elem, key) in Profiles' :key="key" @click="GoToBrowse(elem.id)"
+                class="text-center text-lg cursor-pointer group">
                 <img src="https://external-preview.redd.it/on-boneworks-aesthetic-of-substantiation-v0-n_AtInhsMt0qhCrMiPCK0lDokMO7MdQdIBi4t5pyYT0.jpg?auto=webp&s=8a73fdefba7940c53af88b2ac78be5e2408562ff"
-                     class="w-44 rounded-md group-hover:border-2"
-                />
-                <div>{{ elem.name}}</div>
+                    class="w-44 rounded-md group-hover:border-2" />
+                <div>{{ elem.name }}</div>
             </div>
         </div>
 
@@ -21,10 +17,12 @@
 
 <script>
 import { mapGetters, mapActions } from 'vuex'
+import { authService } from "@/_service/betaseries/auth.service.js";
+
 
 export default {
     name: 'HomeView',
-    components: { },
+    components: {},
     computed: {
         ...mapGetters(['Profiles'])
     },
@@ -33,9 +31,15 @@ export default {
         GoToBrowse(profileID) {
             this.setActualProfile(profileID)
             this.$router.push({ name: 'accueil' })
+        },
+        LoginMachin() {
+            console.log("LoginMachin triggered");
+            const url = authService.login();
+            window.location.href = url;
         }
     }
-}
+}            
+
 </script>
 
 <!--style lang="scss">
@@ -110,7 +114,8 @@ export default {
         }
     }
 
-    figure {
+    figure {            component: Login
+
         cursor: pointer;
         margin: 1vw;
     }

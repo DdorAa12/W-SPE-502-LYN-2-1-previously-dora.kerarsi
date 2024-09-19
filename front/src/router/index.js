@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import Login from '../views/auth/login.vue';
 import * as browse from '@/views/browse';
+import { authService } from "@/_service/betaseries/auth.service.js";
 
 function isAuthenticated() {
     return !!localStorage.getItem('userToken');
@@ -24,8 +25,28 @@ const router = createRouter({
             path: '/login',
             name: 'login',
             component: Login
+        },
+        {
+            path: '/auth',
+            name: 'auth',
+            component: Login,
+            beforeEnter: async (to, from, next) => {
+                const code = to.query.code;
+                if (code) {
+                    try {
+                        const userData = await authService.UserData(code);
+                        console.log('userData' , userData);
+                        next('/home');
+                    } catch (error) {
+                        console.error('Erreur lors de la récupération des données utilisateur :', error);
+                        next('/login');
+                    }
+                }
+                next();
+            }
         }
     ]
+
 });
 
 router.beforeEach((to, from, next) => {
