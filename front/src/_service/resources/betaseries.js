@@ -8,12 +8,13 @@ const axiosClient = axios.create({
 
 })
 
-/*
+
 axiosClient.interceptors.request.use((config) => {
-    const token = JSON.parse(localStorage.getItem('token'))
-    config.headers.Authorization = `Bearer ${token}`
+    const token = JSON.parse(localStorage.getItem('userData')).token
+
+    if (token) config.headers['X-BetaSeries-Token'] = token
+
     return config
 })
- */
 
 export default axiosClient;
