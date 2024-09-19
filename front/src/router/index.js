@@ -5,7 +5,7 @@ import { authService } from "@/_service/betaseries/auth.service.js";
 
 function isAuthenticated() {
     return true
-    //return !!localStorage.getItem('userToken');
+    return !!localStorage.getItem('userToken');
 }
 
 const router = createRouter({
@@ -54,7 +54,7 @@ router.beforeEach((to, from, next) => {
     if (!isAuthenticated() && to.name === 'home') next({ name: 'login' })
 
     if (isAuthenticated() && to.name === 'login') {
-        next({ name: 'br_home' });
+        next({ name: 'home' });
     } else {
         next();
     }

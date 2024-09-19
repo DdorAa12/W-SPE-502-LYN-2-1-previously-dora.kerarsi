@@ -16,18 +16,12 @@
 </template>
 
 <script>
-import { mapGetters, mapActions } from 'vuex'
 import { authService } from "@/_service/betaseries/auth.service.js";
 
 
 export default {
     name: 'HomeView',
-    components: {},
-    computed: {
-        ...mapGetters(['Profiles'])
-    },
     methods: {
-        ...mapActions(['setActualProfile']),
         GoToBrowse(profileID) {
             this.setActualProfile(profileID)
             this.$router.push({ name: 'accueil' })

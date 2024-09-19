@@ -30,7 +30,6 @@
 </template>
 
 <script>
-import { mapGetters, mapActions } from 'vuex'
 
 export default {
     name: 'NavBar',
@@ -40,7 +39,6 @@ export default {
         }
     },
     computed: {
-        ...mapGetters(['Profiles', 'ActualProfile']),
         GetProfile() {
             var Profile = []
             
@@ -54,7 +52,6 @@ export default {
         }
     },
     methods: {
-        ...mapActions(['setActualProfile']),
         isActive(name, main) {
             if (main && this.$route.name == 'browse') {
                 return true

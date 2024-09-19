@@ -40,7 +40,6 @@
 </template>
 
 <script>
-import { mapGetters } from 'vuex'
 import {seriesService} from "@/_service/betaseries/series.service.js";
 
 export default {

@@ -21,11 +21,8 @@
 </template>
 
 <script>
-import { mapGetters } from 'vuex'
-
 export default {
     computed: {
-        ...mapGetters(['Profiles', 'Movies', 'ActualProfile']),
         GetMoviesList() {
             var MoviesProfList = []
             this.Profiles.forEach((value) => {
