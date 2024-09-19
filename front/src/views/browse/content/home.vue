@@ -25,9 +25,6 @@
                         v-for='(serie, key) in this.trendsSeries'
                         :key="key"
                     >
-                          <button class="absolute top-2 left-2 bg-white-500 text-white py-2 px-4 rounded shadow">
-                              <font-awesome-icon :icon="serie.icon" @click="toggleIcon(key)" />
-                          </button>
                         <SerieCard :serieData="serie" />
                     </template>
                 </div>
@@ -83,23 +80,6 @@ export default {
 
     },
     methods: {
-        async toggleIcon(index) {
-            console.log('serie ID', this.trendsSeries[index].id)
-            const userDataString = localStorage.getItem('userData');
-            const userData = JSON.parse(userDataString);
-            const token = userData.token;
-            console.log('user Tocken ', token)
-            const serie = this.trendsSeries[index];
-            if (serie.icon === 'fa-plus') {
-                const addServices = await seriesService.addSeriesToMember(this.trendsSeries[index].id, token)
-                console.log('verif add services', addServices)
-                serie.icon = 'fa-check';
-            } else {
-                const delSeriesToMember = seriesService.delSeriesToMember(this.trendsSeries[index].id, token)
-                serie.icon = 'fa-plus';
-            }
-        },
-
         async getIcon() {
             try {
                 //const response = await seriesService.addSeriesToMember(serie.id, token);

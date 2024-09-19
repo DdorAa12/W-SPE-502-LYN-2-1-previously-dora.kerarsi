@@ -4,8 +4,6 @@ const clientSecret = import.meta.env.VITE_CLIENT_SECRET;
 const redirectUri = import.meta.env.VITE_REDIRECT_URI;
 const getSeries = () => axiosClient.get(`/shows/random?nb=1&summary=false&locale=fr`).then((response) => response.data);
 
-
-const getTrendsSeries = () => axiosClient.get(`/shows/random?nb=6&summary=true&locale=fr`).then((response) => response.data);
 const addSeriesToMember = async (idShow, userTocken) => {
     const options = {
         method: 'POST',
@@ -43,6 +41,6 @@ export const seriesService = {
     getSeries,
     getTrendsSeries,
     addSeriesToMember, 
-    delSeriesToMember
+    delSeriesToMember,
     getRecSeries
 }
