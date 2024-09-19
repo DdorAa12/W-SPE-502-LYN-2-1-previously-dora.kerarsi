@@ -6,7 +6,8 @@
             <div class="flex items-center justify-center font-GothamBlod gap-4">
                 <a @click="swapPage('br_home')" :class="['cursor-pointer text-[#e5e5e5] text-[0.73vw] transition-all duration-400', { 'text-white font-bold': isActive('br_home', true) }]">Accueil</a>
                 <a @click="swapPage('br_series')" :class="['cursor-pointer text-[#e5e5e5] text-[0.73vw] transition-all duration-400', { 'text-white font-bold': isActive('br_series') }]">Séries</a>
-                <a @click="swapPage('my-list')" :class="['cursor-pointer text-[#e5e5e5] text-[0.73vw] transition-all duration-400', { 'text-white font-bold': isActive('my-list') }]">Ma liste</a>
+                <a @click="swapPage('br_my_list')" :class="['cursor-pointer text-[#e5e5e5] text-[0.73vw] transition-all duration-400', { 'text-white font-bold': isActive('br_my_list') }]">Ma liste</a>
+                <a @click="swapPage('br_friends')" :class="['cursor-pointer text-[#e5e5e5] text-[0.73vw] transition-all duration-400', { 'text-white font-bold': isActive('friends') }]">Mes amis</a>
             </div>
         </div>
 
