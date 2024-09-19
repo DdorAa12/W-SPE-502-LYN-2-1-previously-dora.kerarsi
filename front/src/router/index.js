@@ -4,8 +4,7 @@ import * as browse from '@/views/browse';
 import { authService } from "@/_service/betaseries/auth.service.js";
 
 function isAuthenticated() {
-    return true
-    return !!localStorage.getItem('userToken');
+    return !!localStorage.getItem('userData');
 }
 
 const router = createRouter({
@@ -20,22 +19,42 @@ const router = createRouter({
                 { path: 'my_list', name: 'br_my_list', component: browse.MyList },
 
                 { path: '/:pathMatch(.*)*', redirect: '/dashboard/home' }
-            ]
+            ],
+            beforeEnter: async (to, from, next) => {
+                if (!isAuthenticated()) {
+                    next({ name: 'login' });
+                }
+
+                next()
+            }
         },
         {
             path: '/login',
             name: 'login',
-            component: Login
+            component: Login,
+            beforeEnter: async (to, from, next) => {
+                if (isAuthenticated()) {
+                    next({ name: 'br_home' });
+                }
+
+                next()
+            }
         },
         {
             path: '/auth',
             name: 'auth',
             component: Login,
             beforeEnter: async (to, from, next) => {
+                if (isAuthenticated()) {
+                    next({ name: 'br_home' });
+                }
+
                 const code = to.query.code;
                 if (code) {
                     try {
                         const userData = await authService.UserData(code);
+                        localStorage.setItem('userData', JSON.stringify(userData))
+
                         console.log('userData' , userData);
                         next('/home');
                     } catch (error) {
@@ -54,7 +73,7 @@ router.beforeEach((to, from, next) => {
     if (!isAuthenticated() && to.name === 'home') next({ name: 'login' })
 
     if (isAuthenticated() && to.name === 'login') {
-        next({ name: 'home' });
+        next({ name: 'br_home' });
     } else {
         next();
     }
