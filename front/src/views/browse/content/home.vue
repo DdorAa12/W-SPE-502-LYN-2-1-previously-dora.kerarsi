@@ -8,13 +8,14 @@
                 </div>
             </div>
 
-            <div class="header-info">
-                <h1>{{ this.headerSeries?.title }}</h1>
+            <div class="text-white absolute bottom-72 w-[30%] left-12 text-left">
+                <h1 class="text-4xl" >{{ this.headerSeries?.title }}</h1>
 
-                <p>{{ this.headerSeries?.description }}</p>
+                <p class="text-lg">{{ this.headerSeries?.description }}</p>
             </div>
 
-            <div class="header-fadeBottom"></div>
+
+            <div class="absolute bottom-0 h-72 w-full bg-gradient-to-b from-transparent via-semi-transparent-gray to-dark-gray"></div>
         </header>
 
         <div class="moviesList">
@@ -27,7 +28,7 @@
                         :key="key"
                     >
                         <div class="box">
-                            <img :src="serie.poster">
+                            <img class="" :src="serie.poster">
                         </div>
                     </template>
                 </div>
@@ -76,32 +77,6 @@ export default {
             height: 100%;
         }
 
-        .header-info {
-            width: 30%;
-            color: white;
-            position: absolute;
-            bottom: 20vw;
-            left: 2vw;
-            text-align: left;
-
-            h1 {
-                font-size: 2.8vw;
-                font-family: "Gotham-Blod";
-                margin-bottom: 2.5vw;
-            }
-
-            p {
-                font-size: 0.80vw;
-            }
-        }
-
-        .header-fadeBottom {
-            position: absolute;
-            bottom: 0;
-            height: 10rem;
-            width: 100%;
-            background-image: linear-gradient(180deg, transparent, rgba(15, 15, 15, 0.61), rgb(20, 20, 20), rgb(20, 20, 20));
-        }
     }
 
 
