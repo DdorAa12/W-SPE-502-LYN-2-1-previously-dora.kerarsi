@@ -10,16 +10,13 @@
 
         <div class="content-cProfile">
             <div class="content-deroulant">
-                <div class="box"
-                    v-for='(elem, key) in GetProfile'
-                    :key="key"
-                >
+                <div class="box">
                     <div class="logo-prof">
 
                     </div>
-                    <a @click="changeProfile(elem.id)">{{ elem.name }}</a>
+                    <a>{{ this.user?.name }}</a>
                 </div>
-                
+
                 <div class="box finish" @click="swapPage('home')">
                     <a>Se déconnecter</a>
                 </div>
@@ -30,25 +27,12 @@
 </template>
 
 <script>
-
 export default {
     name: 'NavBar',
     data: function () {
         return {
+            user: null,
             scrollPosition: null
-        }
-    },
-    computed: {
-        GetProfile() {
-            var Profile = []
-            
-            this.Profiles.forEach((value) => {
-                if (value.id != this.ActualProfile) {
-                    Profile.push(value)
-                }
-            })
-
-            return Profile
         }
     },
     methods: {
@@ -66,10 +50,6 @@ export default {
         },
         onScroll () {
             this.scrollPosition = window.scrollY
-        },
-        changeProfile(profileID) {
-            this.setActualProfile(profileID)
-            this.$router.push({ name: 'accueil' })
         }
     },
     created () {
@@ -186,7 +166,7 @@ nav {
                 border-top: 1px solid white;
             }
         }
-        
+
     }
     .content-cProfile:hover {
         .content-deroulant{
