@@ -1,40 +1,47 @@
 <template>
-    <div class="main-container">
-        <header class="header">
-            <div class="header-video">
+    <div>
+        <header class="relative bg-[rgb(20,20,20)] pt-[55%]">
+            <div class="absolute top-0 left-0 w-full h-full">
                 <div style="width: 100%; height: 100%; overflow: hidden;">
                     <img :src="this.headerSeries?.images.show" class="w-full h-full object-cover" />
-                    <!--iframe src="https://player.vimeo.com/video/384025132?h=060a4e3e2a&amp;title=0&amp;byline=0&amp;portrait=0&amp;playsinline=0&amp;muted=1&amp;autoplay=1&amp;autopause=0&amp;controls=0&amp;loop=1&amp;app_id=122963" width="426" height="240" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen="" data-ready="true" style="width: 100%; height: 100%;"></iframe-->
                 </div>
             </div>
 
-            <div class="text-white absolute bottom-72 w-[30%] left-12 text-left">
-                <h1 class="text-4xl" >{{ this.headerSeries?.title }}</h1>
+            <div class="text-white absolute bottom-56 w-[40%] left-12 text-left font-GothamBlod">
+                <h1 class="text-3xl" >{{ this.headerSeries?.title }}</h1>
 
-                <p class="text-lg">{{ this.headerSeries?.description }}</p>
+                <p class="text-gray-300 text-xs break-words line-clamp-4">{{ this.headerSeries?.description }}</p>
             </div>
-
 
             <div class="absolute bottom-0 h-72 w-full bg-gradient-to-b from-transparent via-semi-transparent-gray to-dark-gray"></div>
         </header>
 
-        <div class="moviesList">
-            <div class="rawList">
+        <div class="px-8 text-white flex flex-col gap-12">
+            <div>
                 <h1>Tendances actuelles</h1>
 
-                <div class="SliderBox">
+                <div class="flex gap-4 mt-4">
                     <template
                         v-for='(serie, key) in this.trendsSeries'
                         :key="key"
                     >
-                        <div class="box">
-                            <img class="" :src="serie.poster">
-                        </div>
+                        <SerieCard :serieData="serie" />
                     </template>
                 </div>
             </div>
-            <div class="rawList">
+
+            <div v-if="this.recSeries">
                 <h1>Films français</h1>
+
+
+                <div class="flex gap-4 mt-4">
+                    <template
+                        v-for='(serie, key) in this.recData'
+                        :key="key"
+                    >
+                        <SerieCard :serieData="serie" />
+                    </template>
+                </div>
             </div>
         </div>
     </div>
@@ -42,79 +49,26 @@
 
 <script>
 import {seriesService} from "@/_service/betaseries/series.service.js";
+import SerieCard from "../components/serieCard.vue";
 
 export default {
+    components: {SerieCard},
     data: function () {
         return {
             headerSeries: null,
-            trendsSeries: null
+            trendsSeries: null,
+            recSeries: null
         }
     },
     async mounted() {
         const seriesData = await seriesService.getSeries()
         const trendsData = await seriesService.getTrendsSeries()
+        const recData = await seriesService.getRecSeries()
 
         this.headerSeries = seriesData.shows[0]
         this.trendsSeries = trendsData.shows
+        this.recSeries = recData.shows
     }
 }
 
 </script>
-
-<style lang="scss">
-.main-container {
-
-    .header {
-        background-color: rgb(20, 20, 20);
-        position: relative;
-        padding-top: 56.25%;
-        
-        .header-video {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-        }
-
-    }
-
-
-    .moviesList {
-        color: #fff;
-
-        .rawList {
-            padding-bottom: 4rem;
-            padding-left: 4rem;
-
-            position: relative;
-        
-            h1 {
-                font-family: "Gotham-Blod";
-                position: relative;
-                font-weight: 500; 
-                font-size: 1.3vw;
-            }
-
-
-            .SliderBox {
-                display: flex;
-                align-items: center;
-
-                margin-top: 1vw;
-                width: 100%;
-                
-                .box {
-                    padding-right: 0.5vw;
-
-                    img {
-                        width: 15vw;
-                        cursor: pointer;
-                        border-radius: 5px;
-                    }
-                }
-            }
-        }
-    }
-}
-</style>

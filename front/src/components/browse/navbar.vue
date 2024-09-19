@@ -1,27 +1,31 @@
 <template>
-    <nav :class="{ nottransparent: scrollPosition > 1 }">
-        <img src="@/assets/webflix.png">
-        <div class="container-nav" >
-            <a @click="swapPage('br_home')" :class="{ active: isActive('accueil', true) }">Accueil</a>
-            <a @click="swapPage('series')"  :class="{ active: isActive('series') }">Séries</a>
-            <a @click="swapPage('films')"  :class="{ active: isActive('films') }">Films</a>
-            <a @click="swapPage('my-list')"  :class="{ active: isActive('my-list') }">Ma liste</a>
+    <nav :class="['fixed top-0 px-8 w-full h-12 flex justify-between items-center z-[999] transition-all duration-500', { 'bg-[#141414]': scrollPosition > 1 }]">
+
+        <div class="flex w-full h-full gap-8 items-center">
+            <img src="@/assets/webflix.png" class="w-14 h-fit">
+            <div class="flex items-center justify-center font-GothamBlod gap-4">
+                <a @click="swapPage('br_home')" :class="['cursor-pointer text-[#e5e5e5] text-[0.73vw] transition-all duration-400', { 'text-white font-bold': isActive('br_home', true) }]">Accueil</a>
+                <a @click="swapPage('br_series')" :class="['cursor-pointer text-[#e5e5e5] text-[0.73vw] transition-all duration-400', { 'text-white font-bold': isActive('br_series') }]">Séries</a>
+                <a @click="swapPage('my-list')" :class="['cursor-pointer text-[#e5e5e5] text-[0.73vw] transition-all duration-400', { 'text-white font-bold': isActive('my-list') }]">Ma liste</a>
+            </div>
         </div>
 
-        <div class="content-cProfile">
-            <div class="content-deroulant">
-                <div class="box">
-                    <div class="logo-prof">
+        <div class="cursor-pointer rounded group text-[0.8vw]">
+            <div class="flex justify-center items-center gap-2">
+                <img class="w-4 rounded-sm" src="https://external-preview.redd.it/on-boneworks-aesthetic-of-substantiation-v0-n_AtInhsMt0qhCrMiPCK0lDokMO7MdQdIBi4t5pyYT0.jpg?auto=webp&s=8a73fdefba7940c53af88b2ac78be5e2408562ff" />
+                <span class="border-[5px] border-white border-t-transparent border-l-transparent border-r-transparent transition-transform duration-300 group-hover:rotate-180"></span>
+            </div>
 
-                    </div>
-                    <a>{{ this.user?.name }}</a>
+            <div class="hidden group-hover:block absolute top-8 right-8 w-32 bg-black border border-white">
+                <div class="flex gap-2 items-center h-7 px-3 text-white">
+                    <img class="w-4 rounded-sm" src="https://external-preview.redd.it/on-boneworks-aesthetic-of-substantiation-v0-n_AtInhsMt0qhCrMiPCK0lDokMO7MdQdIBi4t5pyYT0.jpg?auto=webp&s=8a73fdefba7940c53af88b2ac78be5e2408562ff" />
+                    <a class="hover:underline" >{{ this.user?.login }}</a>
                 </div>
 
-                <div class="box finish" @click="swapPage('home')">
-                    <a>Se déconnecter</a>
+                <div class="flex justify-center items-center h-6 border-t border-white text-white">
+                    <div @click="logout()" class="hover:underline">Se déconnecter</div>
                 </div>
             </div>
-            <span class="caret"></span>
         </div>
     </nav>
 </template>
@@ -31,167 +35,33 @@ export default {
     name: 'NavBar',
     data: function () {
         return {
-            user: null,
+            user: JSON.parse(localStorage.getItem('userData')).user,
             scrollPosition: null
         }
     },
     methods: {
         isActive(name, main) {
-            if (main && this.$route.name == 'browse') {
-                return true
+            if (main && this.$route.name === 'browse') {
+                return true;
             }
-            if (this.$route.name == name) {
-                return true
-            }
-            return false
+            return this.$route.name === name;
         },
         swapPage(routename) {
-            this.$router.push({ name: routename })
+            this.$router.push({ name: routename });
         },
-        onScroll () {
-            this.scrollPosition = window.scrollY
+        logout() {
+            localStorage.clear('userData')
+            this.$router.push({ name: 'login' });
+        },
+        onScroll() {
+            this.scrollPosition = window.scrollY;
         }
     },
-    created () {
+    created() {
         window.addEventListener('scroll', this.onScroll);
     },
-    deactivated () {
+    deactivated() {
         window.removeEventListener('scroll', this.onScroll);
     },
 }
 </script>
-
-<style lang="scss">
-.nottransparent {
-    background-color: rgb(20, 20, 20);
-}
-
-nav {
-    top: 0;
-
-    display: flex;
-    flex-wrap: wrap;
-    // justify-content: center;
-    align-items: center;
-
-    position: fixed;
-    width: 100%;
-    height: 70px;
-
-    background-color: transparent;
-    // background-color: transparent;
-
-    z-index: 999;
-
-    .container-nav {
-        margin-left: 2vw;
-    }
-
-    img {
-        margin-left: 3vw;
-        width: 5.208333333333333vw;
-    }
-
-    a {
-        color: #e5e5e5;
-        font-size: 0.73vw;
-        margin-right: 20px;
-        cursor: pointer;
-        transition: all 0.4s;
-    }
-    a:hover {
-        opacity: 0.6;
-    }
-    a.active {
-        font-family: "Gotham-Blod";
-        color: white;
-    }
-
-
-    .content-cProfile {
-        cursor: pointer;
-        position: absolute;
-        width: 1.8vw;
-        height: 1.8vw;
-        right: 4vw;
-
-        border-radius: 5px;
-        background-image: url("https://external-preview.redd.it/on-boneworks-aesthetic-of-substantiation-v0-n_AtInhsMt0qhCrMiPCK0lDokMO7MdQdIBi4t5pyYT0.jpg?auto=webp&s=8a73fdefba7940c53af88b2ac78be5e2408562ff");
-        background-size: cover;
-
-        .content-deroulant {
-            display: none;
-            position: absolute;
-            background-color: black;
-
-            top: 1.5vw;
-            right: -50%;
-            width: 180px;
-
-            border: 1px solid white;
-
-            .box {
-                color: white;
-                height: 40px;
-                text-decoration: none;
-
-                display: flex;
-                justify-content: left;
-                align-items: center;
-
-                a {
-                    margin-left: 0.3vw;
-                }
-
-                a:hover {
-                    color: white;
-                    text-decoration: underline;
-                }
-
-                .logo-prof {
-                    margin-left: 0.5vw;
-                    margin-right: 0.2vw;
-                    width: 1.5vw;
-                    height: 1.5vw;
-
-                    border-radius: 5px;
-                    background-image: url("https://external-preview.redd.it/on-boneworks-aesthetic-of-substantiation-v0-n_AtInhsMt0qhCrMiPCK0lDokMO7MdQdIBi4t5pyYT0.jpg?auto=webp&s=8a73fdefba7940c53af88b2ac78be5e2408562ff");
-                    background-size: cover;
-                }
-            }
-            .finish {
-                a {
-                    margin-left: 1.9vw;
-                }
-                border-top: 1px solid white;
-            }
-        }
-
-    }
-    .content-cProfile:hover {
-        .content-deroulant{
-            display: block;
-        }
-        .caret {
-            transform: rotate(180deg);
-        }
-    }
-
-    .caret {
-        position: absolute;
-        top: 0.7vw;
-        right: -1vw;
-
-        border-color: #fff transparent transparent;
-        border-style: solid;
-        border-width: 5px 5px 0;
-        height: 0;
-        margin-left: 10px;
-        transition: transform 367ms cubic-bezier(.21,0,.07,1);
-        width: 0;
-    }
-
-    transition: all 0.5s;
-}
-</style>
-  
