@@ -2,7 +2,7 @@
     <nav :class="{ nottransparent: scrollPosition > 1 }">
         <img src="@/assets/webflix.png">
         <div class="container-nav" >
-            <a @click="swapPage('accueil')" :class="{ active: isActive('accueil', true) }">Accueil</a>
+            <a @click="swapPage('br_home')" :class="{ active: isActive('accueil', true) }">Accueil</a>
             <a @click="swapPage('series')"  :class="{ active: isActive('series') }">Séries</a>
             <a @click="swapPage('films')"  :class="{ active: isActive('films') }">Films</a>
             <a @click="swapPage('my-list')"  :class="{ active: isActive('my-list') }">Ma liste</a>

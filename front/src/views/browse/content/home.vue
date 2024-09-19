@@ -3,39 +3,37 @@
         <header class="header">
             <div class="header-video">
                 <div style="width: 100%; height: 100%; overflow: hidden;">
-                    <iframe src="https://player.vimeo.com/video/384025132?h=060a4e3e2a&amp;title=0&amp;byline=0&amp;portrait=0&amp;playsinline=0&amp;muted=1&amp;autoplay=1&amp;autopause=0&amp;controls=0&amp;loop=1&amp;app_id=122963" width="426" height="240" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen="" data-ready="true" style="width: 100%; height: 100%;"></iframe>
+                    <img :src="this.headerSeries?.images.show" class="w-full h-full object-cover" />
+                    <!--iframe src="https://player.vimeo.com/video/384025132?h=060a4e3e2a&amp;title=0&amp;byline=0&amp;portrait=0&amp;playsinline=0&amp;muted=1&amp;autoplay=1&amp;autopause=0&amp;controls=0&amp;loop=1&amp;app_id=122963" width="426" height="240" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen="" data-ready="true" style="width: 100%; height: 100%;"></iframe-->
                 </div>
             </div>
 
             <div class="header-info">
-                <h1>{{ this.Movies['Main'].name }}</h1>
+                <h1>{{ this.headerSeries?.title }}</h1>
 
-                <p>{{ this.Movies['Main'].description }}</p>
+                <p>{{ this.headerSeries?.description }}</p>
             </div>
 
             <div class="header-fadeBottom"></div>
         </header>
 
         <div class="moviesList">
-            <div class="rawList"
-                v-for='(elem, key) in Categories'
-                :key="key"
-            >
-                <h1>{{ elem.name }}</h1>
+            <div class="rawList">
+                <h1>Tendances actuelles</h1>
 
                 <div class="SliderBox">
                     <template
-                        v-for='(_elem, _key) in Movies["List"]'
-                        :key="_key"
+                        v-for='(serie, key) in this.trendsSeries'
+                        :key="key"
                     >
-                        <div 
-                            class="box"
-                            v-if="elem.id == _elem.categorie"
-                        >
-                            <img :src="_elem.img">
+                        <div class="box">
+                            <img :src="serie.poster">
                         </div>
                     </template>
                 </div>
+            </div>
+            <div class="rawList">
+                <h1>Films français</h1>
             </div>
         </div>
     </div>
@@ -43,10 +41,21 @@
 
 <script>
 import { mapGetters } from 'vuex'
+import {seriesService} from "@/_service/betaseries/series.service.js";
 
 export default {
-    computed: {
-        ...mapGetters(['Movies', 'Categories']),
+    data: function () {
+        return {
+            headerSeries: null,
+            trendsSeries: null
+        }
+    },
+    async mounted() {
+        const seriesData = await seriesService.getSeries()
+        const trendsData = await seriesService.getTrendsSeries()
+
+        this.headerSeries = seriesData.shows[0]
+        this.trendsSeries = trendsData.shows
     }
 }
 

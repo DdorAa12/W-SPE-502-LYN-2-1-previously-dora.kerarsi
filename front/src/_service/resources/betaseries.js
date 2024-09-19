@@ -1,6 +1,6 @@
 import axios from "axios";
 import headers from "./headers";
-const clientId =  import.meta.env.VITE_CLIENT_ID;
+const clientId = import.meta.env.VITE_CLIENT_ID;
 
 const axiosClient = axios.create({
     baseURL: `https://api.betaseries.com`,
