@@ -8,7 +8,7 @@
                 </div>
             </div>
 
-            <div class="text-white absolute bottom-72 w-[30%] left-12 text-left">
+            <div class="text-white absolute bottom-72 w-[30%] left-12 text-left font-GothamBlod">
                 <h1 class="text-4xl" >{{ this.headerSeries?.title }}</h1>
 
                 <p class="text-lg">{{ this.headerSeries?.description }}</p>
