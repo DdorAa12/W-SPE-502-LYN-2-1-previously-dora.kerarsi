@@ -73,7 +73,7 @@ export default {
         this.headerSeries = seriesData.shows[0];
         this.trendsSeries = trendsData.shows.map(serie => ({
             ...serie,
-            icon: 'fa-check'
+            icon: 'fa-plus'
 
         }));
         this.recSeries = recData.shows

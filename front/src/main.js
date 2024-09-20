@@ -5,9 +5,8 @@ import './index.css';
 
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { library } from '@fortawesome/fontawesome-svg-core';
-import { faPlus } from '@fortawesome/free-solid-svg-icons';
-import { faCheck } from '@fortawesome/free-solid-svg-icons'; 
-library.add(faPlus, faCheck);
+import { faPlus, faCheck, faPlay } from '@fortawesome/free-solid-svg-icons';
+library.add(faPlus, faCheck, faPlay);
 
 const app = createApp(App);
 

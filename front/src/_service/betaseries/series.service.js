@@ -24,7 +24,7 @@ const addSeriesToMember = async (idShow, userTocken) => {
 const delSeriesToMember = async (idShow, userTocken) => {
     const options = {
         method: 'DELETE',
-        headers: { 'X-BetaSeries-Key': clientId , 'X-BetaSeries-Token': userTocken }
+        headers: { 'X-BetaSeries-Key': clientId, 'X-BetaSeries-Token': userTocken }
     };
 
     const response = await fetch(`https://api.betaseries.com/shows/show?id=${idShow}`, options)
@@ -33,6 +33,21 @@ const delSeriesToMember = async (idShow, userTocken) => {
         .catch(err => console.error(err));
     console.log('del Show to Members services , ', response)
     return response
+}
+
+const getEpisodes = async (idShow, idS) => {
+    const options = {
+        method: 'GET',
+        headers: { 'X-BetaSeries-Key': clientId }
+    };
+
+
+    const rep = await fetch(`https://api.betaseries.com/shows/episodes?id=${idShow}&season=${idS}`, options)
+        .then(response => response.json())
+        .then(response => response)
+        .catch(err => console.error(err));
+    return rep
+
 }
 
 const getTrendsSeries = () => axiosClient.get(`/shows/random?nb=5&summary=false&locale=fr`).then((response) => response.data);
@@ -46,8 +61,9 @@ export const seriesService = {
     getSeries,
     getAllSeries,
     getTrendsSeries,
-    addSeriesToMember, 
+    addSeriesToMember,
     delSeriesToMember,
     getRecSeries,
+    getEpisodes
     getSeriesFavById
 }

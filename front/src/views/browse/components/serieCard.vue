@@ -7,30 +7,36 @@
             <IconArrowDown class="h-full cursor-pointer" :color="'white'" @click="handleDetailSerie()" />
         </div>
     </div>
+    <div v-if="isModalOpen" class="fixed inset-0 z-50 flex items-center justify-center bg-gray-900 bg-opacity-50">
+        <popUp @close="isModalOpen = false" :isModalOpen="isModalOpen" :serieData="props.serieData" />
+    </div>
 </template>
 
 <script setup>
 import IconArrowDown from "@/views/browse/components/icon/IconArrowDown.vue";
-import {seriesService} from "@/_service/betaseries/series.service.js";
+import { seriesService } from "@/_service/betaseries/series.service.js";
+import popUp from "../components/pop_upDetails.vue";
 
-const props = defineProps(['serieData'])
+const props = defineProps(['serieData']);
+const isModalOpen = ref(false);
 
 const handleLikeSerie = async () => {
     const token = JSON.parse(localStorage.getItem('userData')).token;
     const serie = props.serieData;
 
     if (serie.icon === 'fa-plus') {
-        const addServices = await seriesService.addSeriesToMember(props.serieData.id, token)
-        console.log('verif add services', addServices)
+        const addServices = await seriesService.addSeriesToMember(props.serieData.id, token);
+        console.log('verif add services', addServices);
         serie.icon = 'fa-check';
     } else {
-        const delSeriesToMember = seriesService.delSeriesToMember(props.serieData.id, token)
+        const delSeriesToMember = await seriesService.delSeriesToMember(props.serieData.id, token);
         serie.icon = 'fa-plus';
     }
 }
 
 const handleDetailSerie = () => {
-    console.log('DETAILS')
+    console.log('DETAILS');
+    isModalOpen.value = true;
+    console.log(isModalOpen.value);
 }
-
 </script>
