@@ -1,19 +1,19 @@
 <template>
-    <div class="text-white pt-24 px-8 flex flex-col gap-16">
+    <div class="text-white pt-12 px-8 flex flex-col gap-16">
         <div>
-            <div class="flex justify-between">
+            <div class="flex flex-col gap-4 justify-between md:flex-row">
                 <div>Recherche de membres</div>
 
-                <div class="flex gap-4">
+                <div class="flex gap-4 h-6">
                     <input
                             v-model="searchUser"
                             list="l-filter-keywords" id="filter-keywords" name="filter-keywords"
                             placeholder="Nom du membre"
-                            class="w-64 px-2 bg-[#202020] text-sm text-white placeholder-white focus:outline-none focus:ring-2 focus:ring-transparent focus:border-transparent"
+                            class="w-32 px-2 bg-[#202020] text-[10px] text-white placeholder-white focus:outline-none focus:ring-2 focus:ring-transparent focus:border-transparent"
                     />
 
                     <button
-                            class='duration-200 font-bold text-sm rounded-sm w-fit px-5 py-1 text-white border border-white'
+                            class='duration-200 font-bold text-sm rounded-sm w-fit px-5 py-1 text-white border border-white text-[10px]'
                             @click="handlerSearchUser"
                     >
                         Rechercher
@@ -21,7 +21,7 @@
                 </div>
             </div>
 
-            <div class="flex gap-4 mt-4">
+            <div class="flex gap-4 mt-4 max-w-full overflow-scroll">
                 <template
                         v-for='(user, key) in userSearchLists'
                         :key="key"
@@ -34,7 +34,7 @@
         <div>
             <h1>Listes d'amis</h1>
 
-            <div class="flex gap-4 mt-4">
+            <div class="flex gap-4 mt-4 max-w-full overflow-scroll">
                 <template
                         v-for='(user, key) in userFriendsLists'
                         :key="key"

@@ -20,7 +20,7 @@
             <div>
                 <h1>Tendances actuelles</h1>
 
-                <div class="flex gap-4 mt-4">
+                <div class="flex gap-4 mt-4 max-w-full overflow-scroll">
                     <template
                         v-for='(serie, key) in this.trendsSeries'
                         :key="key"
@@ -34,7 +34,7 @@
                 <h1>Films français</h1>
 
 
-                <div class="flex gap-4 mt-4">
+                <div class="flex gap-4 mt-4 max-w-full overflow-scroll">
                     <template
                         v-for='(serie, key) in this.recData'
                         :key="key"

@@ -1,24 +1,24 @@
 <template>
-    <div class="bg-[rgb(40,40,40)] w-64 h-24 p-4 flex flex-col gap-2" v-if="userInfos">
+    <div class="bg-[rgb(40,40,40)] w-44 h-24 p-4 flex flex-col gap-2" v-if="userInfos">
         {{ userInfos?.login }}
 
         <div class="flex gap-4">
             <button
-                    class='duration-200 font-bold text-sm rounded-sm w-fit px-5 py-1 text-white border border-white'
+                    class='duration-200 font-bold text-[10px] rounded-sm w-fit px-2 py-1 text-white border border-white'
                     @click="handlerRemoveUserFriend"
             >
                 Suprimer
             </button>
 
             <button v-if="userInfos?.is_blocked"
-                    class='duration-200 font-bold text-sm rounded-sm w-fit px-5 py-1 text-white border border-white'
+                    class='duration-200 font-bold text-[10px] rounded-sm w-fit px-2 py-1 text-white border border-white'
                     @click="handlerUnblockUser"
             >
                 Débloquer
             </button>
 
             <button v-else
-                    class='duration-200 font-bold text-sm rounded-sm w-fit px-5 py-1 text-white border border-white'
+                    class='duration-200 font-bold text-[10px] rounded-sm w-fit px-2 py-1 text-white border border-white'
                     @click="handlerBlockUser"
             >
                 Bloquer

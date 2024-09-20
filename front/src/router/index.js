@@ -17,7 +17,6 @@ const router = createRouter({
             children: [
                 { path: 'home', name: 'br_home', component: browse.Home },
                 { path: 'my_list', name: 'br_my_list', component: browse.MyList },
-                { path: 'series', name: 'br_series', component: browse.Series },
                 { path: 'friends', name: 'br_friends', component: browse.Friends },
 
                 { path: '/:pathMatch(.*)*', redirect: '/dashboard/home' }

@@ -1,5 +1,5 @@
 <template>
-    <div class="w-full hover:scale-110 hover:z-50 group duration-500 relative">
+    <div class="w-64 hover:scale-110 hover:z-50 group duration-500 relative">
         <img class="w-full h-full object-cover" :src="props.serieData.images.poster">
 
         <div class="absolute top-0 w-full flex justify-between px-2 py-2 h-9">
