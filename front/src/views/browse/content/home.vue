@@ -58,7 +58,8 @@ export default {
     data: function () {
         return {
             headerSeries: null,
-            trendsSeries: []
+            trendsSeries: [],
+            recSeries: null
         }
     },
     async mounted() {

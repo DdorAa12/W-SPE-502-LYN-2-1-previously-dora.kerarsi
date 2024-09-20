@@ -13,6 +13,7 @@
 </template>
 
 <script setup>
+import { ref } from 'vue'
 import IconArrowDown from "@/views/browse/components/icon/IconArrowDown.vue";
 import { seriesService } from "@/_service/betaseries/series.service.js";
 import popUp from "../components/pop_upDetails.vue";

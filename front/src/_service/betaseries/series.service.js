@@ -64,6 +64,6 @@ export const seriesService = {
     addSeriesToMember,
     delSeriesToMember,
     getRecSeries,
-    getEpisodes
+    getEpisodes,
     getSeriesFavById
 }

@@ -1,5 +1,5 @@
-<template>
-    <div class="text-white pt-12 px-8 flex flex-col gap-16">
+    <template>
+        <div class="text-white pt-12 px-8 flex flex-col gap-16">
         <div>
             <div class="flex flex-col gap-4 justify-between md:flex-row">
                 <div>Recherche de membres</div>
