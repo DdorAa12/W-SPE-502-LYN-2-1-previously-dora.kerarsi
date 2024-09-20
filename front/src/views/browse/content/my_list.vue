@@ -1,5 +1,5 @@
 <template>
-    <div class="px-8 text-white flex flex-col gap-12">
+    <div class="text-white pt-12 px-8 flex flex-col gap-16">
         <div>
             <h1>Ma liste</h1>
 
